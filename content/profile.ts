@@ -33,6 +33,7 @@ export const profile = {
       viewProjects: "View projects",
       downloadResume: "Download resume",
     },
+    tech: ["React", "Next.js", "TypeScript", "Node.js", "MongoDB"] as const,
   },
 
   about:

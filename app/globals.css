@@ -208,6 +208,170 @@
       animation-delay: 150ms;
     }
   }
+
+  /*
+   * Hero portrait and technology badges.
+   * - Phones (< 768px): badges sit in one static row below the photo.
+   *   No load animation and no hover lift.
+   * - Tablet and up: badges sit around the photo edges, move out from
+   *   behind the photo once on load, then stay still. On hover or
+   *   keyboard focus they lift slightly and show their name.
+   * - Only transform and opacity are animated.
+   */
+  .hero-portrait {
+    position: relative;
+  }
+
+  .tech-badges {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.125rem;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+  }
+
+  .tech-badge-circle {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+
+  .tech-badge-label {
+    color: var(--fg);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .tech-badge:focus-visible {
+    outline: none;
+  }
+
+  .tech-badge:focus-visible .tech-badge-circle {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 48rem) {
+    .tech-badges {
+      position: absolute;
+      inset: 0;
+      display: block;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .tech-badge {
+      position: absolute;
+      display: block;
+      width: 2.75rem;
+      min-width: 0;
+      height: 2.75rem;
+      pointer-events: auto;
+      transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tech-badge-out 560ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+      animation-delay: calc(140ms + var(--badge-order, 0) * 55ms);
+    }
+
+    .tech-badge-label {
+      position: absolute;
+      bottom: calc(100% + 0.5rem);
+      left: 50%;
+      z-index: 1;
+      transform: translate(-50%, 0.25rem);
+      border-radius: 9999px;
+      background-color: var(--fg);
+      color: var(--bg);
+      padding: 0.3125rem 0.5625rem;
+      font-size: 0.75rem;
+      line-height: 1.1;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 140ms ease-out,
+        transform 140ms ease-out;
+    }
+
+    .tech-badge:hover,
+    .tech-badge:focus-visible {
+      transform: translateY(-0.25rem);
+    }
+
+    .tech-badge:hover .tech-badge-label,
+    .tech-badge:focus-visible .tech-badge-label {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .tech-badge--react {
+      top: 1.125rem;
+      left: -1.125rem;
+      --badge-from-x: 2.25rem;
+      --badge-from-y: 1.5rem;
+    }
+
+    .tech-badge--nextjs {
+      top: 16%;
+      right: -0.875rem;
+      --badge-from-x: -1.5rem;
+      --badge-from-y: 0.5rem;
+    }
+
+    .tech-badge--typescript {
+      top: 48%;
+      left: -1.375rem;
+      --badge-from-x: 2.25rem;
+      --badge-from-y: 0rem;
+    }
+
+    .tech-badge--nodejs {
+      top: 66%;
+      right: -1.25rem;
+      --badge-from-x: -1rem;
+      --badge-from-y: -0.5rem;
+    }
+
+    .tech-badge--mongodb {
+      bottom: -1.25rem;
+      left: calc(50% - 1.375rem);
+      --badge-from-x: 0rem;
+      --badge-from-y: -1.75rem;
+    }
+  }
+
+  @media (min-width: 48rem) and (prefers-reduced-motion: reduce) {
+    .tech-badge {
+      animation: none;
+      transition: none;
+    }
+
+    .tech-badge:hover,
+    .tech-badge:focus-visible {
+      transform: none;
+    }
+
+    .tech-badge-label {
+      transform: translate(-50%, 0);
+      transition: none;
+    }
+  }
 }
 
 @keyframes hero-enter {
@@ -219,5 +383,18 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes tech-badge-out {
+  from {
+    opacity: 0;
+    transform: translate(var(--badge-from-x, 0rem), var(--badge-from-y, 0rem))
+      scale(0.72);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
   }
 }
