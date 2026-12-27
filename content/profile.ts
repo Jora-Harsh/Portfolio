@@ -114,19 +114,19 @@ export const profile = {
       screenshots: [
         {
           file: "1.png",
-          caption: "Sign-in page for returning users.",
-          alt: 'Sign-in page headed "Welcome Back to True Feedback", with email or username and password fields, a Sign In button and a Sign up link.',
+          caption:
+            "Inbox with profile link sharing, message toggle and received messages.",
+          alt: "Mystery Message inbox for Harsh showing Copy profile link and Refresh messages buttons, an Accept messages toggle, and five received message cards under Your messages.",
         },
         {
           file: "2.png",
-          caption:
-            "Inbox with profile link sharing, message toggle and received messages.",
-          alt: "Message dashboard showing a Copy profile link button, an accept messages toggle and cards with received anonymous messages.",
+          caption: "Public profile page for sending an anonymous message.",
+          alt: 'Public profile page for Harsh headed "Public Profile Link", with a Copy link button, a message box, a Send it button and suggested message prompts.',
         },
         {
           file: "3.png",
-          caption: "Public profile page for sending an anonymous message.",
-          alt: "Public profile page for Harsh with an anonymous message box, a Send it button and suggested message prompts.",
+          caption: "Sign-in page for returning users.",
+          alt: 'Sign-in page headed "Welcome Back to True Feedback", with email or username and password fields, a Sign In button and a Sign up link.',
         },
       ],
     },
