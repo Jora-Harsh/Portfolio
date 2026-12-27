@@ -48,7 +48,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button className={cx(base, variants[variant], className)} {...props}>
+    <button
+      className={cx(base, "cursor-pointer", variants[variant], className)}
+      {...props}
+    >
       {children}
     </button>
   );

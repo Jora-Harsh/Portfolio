@@ -9,10 +9,10 @@ A recruiter or engineering lead should understand within 10 seconds who I am and
 - Next.js (latest stable, App Router) with TypeScript
 - Tailwind CSS
 - Motion (the `motion` package) for animation
-- Contact form: a Next.js Route Handler that saves the message to MongoDB Atlas (Mongoose) and emails it to me with Nodemailer
+- Contact: direct links only — the email as a `mailto:` link, a "Copy email" button that changes to "Copied", and LinkedIn and GitHub links. No contact form, API route, database or email-sending service.
 - Deploy on Vercel (free plan)
 - Use only free tools and services. Add no other library without asking me.
-- Keep secrets in `.env.local`, and give me a `.env.example` with empty values.
+- No private secrets are needed. The only environment variable is `NEXT_PUBLIC_SITE_URL` (public site URL for metadata). List it in `.env.example` with an empty value, and keep any local copy in `.env.local`.
 
 ## Content (use only this; never invent facts, numbers, clients or testimonials)
 Keep all content in one file, `content/profile.ts`, so I can edit it easily.
@@ -71,7 +71,7 @@ Keep all content in one file, `content/profile.ts`, so I can edit it easily.
 1. **Hero:** name, hero line, two buttons ("View projects", "Download resume")
 2. **Projects:** the main part of the site, one large showcase per project
 3. **About and experience:** short About text, a simple timeline including education, and skills as four plain lines
-4. **Contact:** a short form (name, email, message), plus email, LinkedIn and GitHub
+4. **Contact:** a short line, the email as a `mailto:` link, a "Copy email" button that changes to "Copied", and LinkedIn and GitHub links
 
 A small sticky navigation bar and a one-line footer. No other sections.
 
@@ -86,7 +86,7 @@ A small sticky navigation bar and a one-line footer. No other sections.
 One signature moment, everything else quiet.
 - **Signature:** as each project scrolls into view, its screenshot starts slightly tilted and small, then flattens and grows to full width, tied to scroll position. The project details appear beside or below it.
 - **Hero:** one short entrance on first load, under 1 second.
-- **Interactions:** subtle press and hover feedback on buttons; the contact button changes from "Send message" to "Sending" to "Message sent".
+- **Interactions:** subtle press and hover feedback on buttons; the "Copy email" button changes its label to "Copied" after copying and returns to "Copy email" after a short pause.
 - Animate only `transform` and `opacity`. Respect `prefers-reduced-motion`. On phones, use a simpler scale effect with no tilt.
 
 ## Do not include
@@ -101,7 +101,7 @@ One signature moment, everything else quiet.
 - Works well at 375px, 768px and 1440px wide, with no horizontal scroll
 - Keyboard accessible, visible focus, good color contrast, alt text
 - Page title, description, Open Graph tags and favicon
-- Contact form: validate on the server, add a hidden honeypot field and basic rate limiting, and show clear error messages
+- Contact: the "Copy email" button copies the address to the clipboard (with a fallback when the Clipboard API is unavailable) and announces the copied or failed result; LinkedIn and GitHub open safely in a new tab with an accessible note
 - Aim for Lighthouse scores of 90+ in all categories
 - `npm run build` must pass with no errors
 
@@ -110,7 +110,7 @@ One signature moment, everything else quiet.
 2. Project setup, design tokens, `content/profile.ts`, navigation and hero.
 3. Projects section with the scroll animation.
 4. About, experience and footer.
-5. Contact form and API route.
+5. Contact section: short line, `mailto:` email link, "Copy email" button, LinkedIn and GitHub links (no form, API route, database or email service), plus removal of the unused form packages and environment entries.
 6. Responsive, accessibility and performance fixes. Then give me the Vercel deployment steps.
 
 After each phase, tell me what you changed and how to test it.

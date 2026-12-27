@@ -185,6 +185,21 @@ export const profile = {
       items: "AWS (EC2, S3), Git, GitHub, Postman",
     },
   ],
+
+  contact: {
+    line: "Have a role or project in mind? Email is the best way to reach me.",
+    copy: {
+      idle: "Copy email",
+      copied: "Copied",
+      failed: "Copy failed",
+      copiedStatus: "Email address copied to clipboard.",
+      errorStatus: "Could not copy the email address.",
+    },
+    links: {
+      linkedin: "LinkedIn",
+      github: "GitHub",
+    },
+  },
 } as const;
 
 export type Profile = typeof profile;
