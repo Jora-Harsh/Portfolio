@@ -37,7 +37,7 @@ export const profile = {
   },
 
   about:
-    "I'm a Junior Full Stack Developer at TheLineTech, working on production applications across React.js and Node.js. I build UI features, integrate REST APIs, work on database-driven features and fix application issues. I also build and deploy my own full-stack projects.",
+    "I build full-stack web applications with React, Next.js and Node.js. I enjoy turning ideas into clear interfaces, connecting them to APIs and databases, and solving the problems in between.",
 
   projects: [
     {
@@ -139,10 +139,9 @@ export const profile = {
       company: "TheLineTech",
       period: "January 2026 – Present",
       points: [
-        "Build and maintain frontend and backend features for production applications",
-        "Build interfaces in React and TypeScript; integrate Node.js and Express REST APIs",
-        "Work with databases, AWS EC2 and S3",
-        "Test with Postman and collaborate through Git and GitHub",
+        "Build frontend and backend features for production apps",
+        "Work with React, TypeScript, Node.js and Express REST APIs",
+        "Use databases, AWS EC2/S3, Postman, Git and GitHub",
       ],
     },
     {

@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           backgroundColor: "#FFFFFF",
           color: "#1D1D1F",
           padding: "72px 80px",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
         }}
       >
         <div style={{ fontSize: 28, color: "#6E6E73", display: "flex" }}>
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           <div
             style={{
               fontSize: 112,
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: "-0.04em",
               lineHeight: 1,
               display: "flex",
@@ -65,6 +65,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

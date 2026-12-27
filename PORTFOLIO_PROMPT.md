@@ -91,7 +91,7 @@ One signature moment, everything else quiet.
 
 ## Do not include
 - Gradient blobs, glowing effects, glassmorphism cards, particle backgrounds, 3D globes
-- Typing-effect headlines, custom cursors, loading screens, scroll hijacking
+- Typing-effect headlines, loading screens, scroll hijacking
 - Skill percentage bars, logo walls, "years of experience" counters, testimonials, blog, services section
 - A grid of identical rounded cards, emoji as icons, fade-up on every element
 - Buzzwords such as "passionate", "innovative" or "crafting digital experiences"

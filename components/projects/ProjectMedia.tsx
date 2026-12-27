@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { ResolvedScreenshot } from "@/lib/screenshots";
+import { ExpandableScreenshot } from "@/components/projects/ScreenshotLightbox";
 
 /*
  * Image sizes below match .page-container (1120px max width, 40px side padding
@@ -18,16 +18,13 @@ const SECONDARY_FRAME =
 /** Main screenshot (1.png), shown uncropped at its natural 16:9 ratio. */
 export function MainScreenshot({ screenshot }: { screenshot: ResolvedScreenshot }) {
   return (
-    <div className={MAIN_FRAME}>
-      <Image
-        src={screenshot.src}
-        alt={screenshot.alt}
-        width={screenshot.width}
-        height={screenshot.height}
-        sizes={MAIN_SIZES}
-        className="h-auto w-full rounded-2xl ring-1 ring-line-soft"
-      />
-    </div>
+    <ExpandableScreenshot
+      screenshot={screenshot}
+      sizes={MAIN_SIZES}
+      frameClassName={MAIN_FRAME}
+      buttonRadiusClassName="rounded-2xl"
+      imageClassName="h-auto w-full rounded-2xl ring-1 ring-line-soft"
+    />
   );
 }
 
@@ -55,16 +52,13 @@ export function SecondaryScreenshot({
 }) {
   return (
     <figure>
-      <div className={SECONDARY_FRAME}>
-        <Image
-          src={screenshot.src}
-          alt={screenshot.alt}
-          width={screenshot.width}
-          height={screenshot.height}
-          sizes={SECONDARY_SIZES}
-          className="h-auto w-full rounded-lg ring-1 ring-line-soft"
-        />
-      </div>
+      <ExpandableScreenshot
+        screenshot={screenshot}
+        sizes={SECONDARY_SIZES}
+        frameClassName={SECONDARY_FRAME}
+        buttonRadiusClassName="rounded-lg"
+        imageClassName="h-auto w-full rounded-lg ring-1 ring-line-soft"
+      />
       <figcaption className="mt-4 max-w-[46ch] text-small text-muted">
         {screenshot.caption}
       </figcaption>

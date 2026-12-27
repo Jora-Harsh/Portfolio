@@ -3,6 +3,10 @@ import { HeroPortrait } from "@/components/hero/HeroPortrait";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function Hero() {
+  const nameParts = profile.name.split(" ");
+  const surname = nameParts.length > 1 ? nameParts.pop() : "";
+  const givenName = nameParts.join(" ");
+
   return (
     <section
       id="top"
@@ -20,7 +24,13 @@ export function Hero() {
           </p>
 
           <h1 id="hero-title" className="mt-6 text-display text-foreground">
-            {profile.name}
+            {givenName ? (
+              <>
+                {givenName} <span className="text-accent">{surname}</span>
+              </>
+            ) : (
+              profile.name
+            )}
           </h1>
 
           <p className="mt-6 max-w-[18em] text-balance text-lead text-foreground">

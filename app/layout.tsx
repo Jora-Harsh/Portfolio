@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import { profile } from "@/content/profile";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -56,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={instrumentSans.variable}>
+    <html lang="en" className={geist.variable}>
       <body className="min-h-dvh bg-background font-sans text-foreground">
         <a
           href="#main"
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <CustomCursor />
       </body>
     </html>
   );
